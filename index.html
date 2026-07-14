@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Plant Height by Day</title>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 100vh;
+      min-height: 500px;
+      padding: 16px;
+    }
+
+    #scatter-plot {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="chart-container">
+    <div
+      id="scatter-plot"
+      role="img"
+      aria-label="Scatter plot showing plant height over time"
+    ></div>
+  </main>
+
+  <script>
+    const chartTitle = "Plant Height by Day";
+    const xAxisTitle = "Day";
+    const yAxisTitle = "Height (cm)";
+
+    const xValues = [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      49,
+      56,
+      63,
+      70,
+      77,
+      84
+    ];
+
+    const yValues = [
+      0.00,
+      17.93,
+      36.36,
+      67.76,
+      98.10,
+      131.00,
+      169.50,
+      205.50,
+      228.30,
+      247.10,
+      250.50,
+      253.80,
+      254.50
+    ];
+
+    const scatterTrace = {
+      x: xValues,
+      y: yValues,
+
+      type: "scatter",
+      mode: "markers",
+
+      name: "Plant Height",
+
+      marker: {
+        size: 8,
+        color: "#4f46e5",
+        opacity: 0.82,
+        line: {
+          color: "#312e81",
+          width: 1
+        }
+      },
+
+      hovertemplate:
+        "<b>Day:</b> %{x}<br>" +
+        "<b>Height:</b> %{y:.2f} cm" +
+        "<extra></extra>"
+    };
+
+    const layout = {
+      title: {
+        text: chartTitle,
+        x: 0.5,
+        xanchor: "center",
+        font: {
+          family: "Arial, Helvetica, sans-serif",
+          size: 24,
+          color: "#111827"
+        }
+      },
+
+      paper_bgcolor: "#ffffff",
+      plot_bgcolor: "#ffffff",
+
+      margin: {
+        l: 90,
+        r: 35,
+        t: 85,
+        b: 80
+      },
+
+      hovermode: "closest",
+      showlegend: false,
+
+      xaxis: {
+        title: {
+          text: xAxisTitle,
+          standoff: 16,
+          font: {
+            size: 17,
+            color: "#111827"
+          }
+        },
+
+        tickfont: {
+          size: 13,
+          color: "#374151"
+        },
+
+        tickformat: ".0f",
+        dtick: 7,
+
+        rangemode: "tozero",
+
+        showgrid: true,
+        gridcolor: "#e5e7eb",
+        gridwidth: 1,
+
+        showline: true,
+        linecolor: "#6b7280",
+        linewidth: 1,
+
+        zeroline: false,
+        fixedrange: false
+      },
+
+      yaxis: {
+        title: {
+          text: yAxisTitle,
+          standoff: 16,
+          font: {
+            size: 17,
+            color: "#111827"
+          }
+        },
+
+        tickfont: {
+          size: 13,
+          color: "#374151"
+        },
+
+        tickformat: ".0f",
+        dtick: 25,
+
+        rangemode: "tozero",
+
+        showgrid: true,
+        gridcolor: "#e5e7eb",
+        gridwidth: 1,
+
+        showline: true,
+        linecolor: "#6b7280",
+        linewidth: 1,
+
+        zeroline: false,
+        fixedrange: false
+      },
+
+      font: {
+        family: "Arial, Helvetica, sans-serif",
+        color: "#111827"
+      }
+    };
+
+    const config = {
+      responsive: true,
+      displaylogo: false,
+
+      modeBarButtonsToRemove: [
+        "select2d",
+        "lasso2d",
+        "autoScale2d",
+        "toggleSpikelines"
+      ],
+
+      toImageButtonOptions: {
+        format: "png",
+        filename: "plant-height-by-day",
+        height: 700,
+        width: 1100,
+        scale: 2
+      }
+    };
+
+    Plotly.newPlot(
+      "scatter-plot",
+      [scatterTrace],
+      layout,
+      config
+    );
+  </script>
+</body>
+</html>
